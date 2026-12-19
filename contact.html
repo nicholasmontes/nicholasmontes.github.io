@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Nicholas Montes</title>
+<meta name="description" content="Send a message to Nicholas Montes.">
+<meta property="og:title" content="Contact Nicholas Montes">
+<meta property="og:description" content="Send a message to Nicholas Montes.">
+<meta property="og:image" content="https://nicholasmontes.dev/assets/ev-er.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="page hero">
+  <h1>Nicholas Montes</h1>
+  <p class="lede">B.S. Computer Science, May 2027<br>University of Arizona<br>Tucson, Arizona</p>
+  <ul class="contact">
+    <li><a href="https://github.com/nicholasmontes">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/nicholas-montes-812078238/">LinkedIn</a></li>
+  </ul>
+</header>
+
+<main class="page">
+  <section aria-labelledby="contact">
+    <h2 id="contact">Contact me</h2>
+    <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="b125d62e-f3ee-427f-8b7b-874c13caed87">
+      <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+      <label for="email">Your email</label>
+      <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" name="subject" maxlength="120" required>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="8" maxlength="2000" required></textarea>
+      <div class="h-captcha" data-captcha="true"></div>
+      <button type="submit">Send message</button>
+      <p id="form-error" role="alert"></p>
+    </form>
+    <noscript><p>JavaScript is disabled. Email <a href="mailto:nicholasmontes.cs@gmail.com">nicholasmontes.cs@gmail.com</a> directly.</p></noscript>
+  </section>
+</main>
+
+<footer class="page footer">
+  <a href="index.html">Home page</a>
+</footer>
+
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script>
+  const form = document.getElementById("contact-form");
+  const button = form.querySelector("button");
+  const error = document.getElementById("form-error");
+  const COOLDOWN = 60000;
+  const SENT_AT = "contactSentAt";
+  const emailMe = 'email me directly at <a href="mailto:nicholasmontes.cs@gmail.com">nicholasmontes.cs@gmail.com</a>.';
+
+  // one message a minute per browser; storage can be blocked, so never let it break the form
+  function secondsToWait() {
+    try {
+      const left = COOLDOWN - (Date.now() - Number(localStorage.getItem(SENT_AT)));
+      return left > 0 && left <= COOLDOWN ? Math.ceil(left / 1000) : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  function problem() {
+    const [email, subject, message] = ["email", "subject", "message"].map((name) => form.elements[name].value.trim());
+    if (!email || !subject || !message) return "Please fill in your email, a subject, and a message.";
+    const links = (subject + " " + message).match(/https?:\/\/(www\.)?|www\./gi) || [];
+    if (links.length > 2) return "Please include no more than 2 links.";
+    const wait = secondsToWait();
+    if (wait) return "Please wait " + wait + " seconds before sending another message.";
+    const captcha = form.querySelector('[name="h-captcha-response"]');
+    if (!captcha || !captcha.value) return "Please complete the captcha. If you do not see one, " + emailMe;
+    return "";
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const issue = problem();
+    error.innerHTML = issue;
+    if (issue) return;
+    button.disabled = true;
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message);
+      try {
+        localStorage.setItem(SENT_AT, String(Date.now()));
+      } catch {}
+      // the button stays disabled: one send per page load
+      window.location.href = "thanks.html";
+    } catch {
+      error.innerHTML = "Your message was not sent. Please try again, or " + emailMe;
+      window.hcaptcha?.reset();
+      button.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

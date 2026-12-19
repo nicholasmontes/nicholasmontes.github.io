@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message sent</title>
+<meta name="description" content="Confirmation that your message was sent to Nicholas Montes.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Message sent">
+<meta property="og:description" content="Confirmation that your message was sent to Nicholas Montes.">
+<meta property="og:image" content="https://nicholasmontes.dev/assets/ev-er.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><meta http-equiv="refresh" content="15; url=index.html"></noscript>
+</head>
+<body>
+<header class="page hero">
+  <h1>Nicholas Montes</h1>
+  <p class="lede">B.S. Computer Science, May 2027<br>University of Arizona<br>Tucson, Arizona</p>
+  <ul class="contact">
+    <li><a href="https://github.com/nicholasmontes">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/nicholas-montes-812078238/">LinkedIn</a></li>
+  </ul>
+</header>
+
+<main class="page">
+  <section aria-labelledby="sent">
+    <h2 id="sent">Message sent</h2>
+    <p>I will reply to the email address you gave.</p>
+    <p>Returning to the home page in <span id="countdown">15 seconds</span>. <a href="index.html">Go back now</a></p>
+  </section>
+</main>
+
+<script>
+  const countdown = document.getElementById("countdown");
+  const end = Date.now() + 15000;
+
+  const timer = setInterval(() => {
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    countdown.textContent = left + (left === 1 ? " second" : " seconds");
+    if (left === 0) {
+      clearInterval(timer);
+      window.location.replace("index.html");
+    }
+  }, 250);
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicholas Montes</title>
+<meta name="description" content="Nicholas Montes, computer science senior at the University of Arizona. Quantitative finance, full-stack web, and programming languages projects.">
+<meta property="og:title" content="Nicholas Montes">
+<meta property="og:description" content="Nicholas Montes, computer science senior at the University of Arizona. Quantitative finance, full-stack web, and programming languages projects.">
+<meta property="og:image" content="https://nicholasmontes.dev/assets/ev-er.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="page hero">
+  <h1>Nicholas Montes</h1>
+  <p class="lede">B.S. Computer Science, May 2027<br>University of Arizona<br>Tucson, Arizona</p>
+  <ul class="contact">
+    <li><a href="https://github.com/nicholasmontes">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/nicholas-montes-812078238/">LinkedIn</a></li>
+  </ul>
+</header>
+
+<main class="page">
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+
+    <article class="entry">
+      <aside class="note">
+        <p>Python, Pandas, NumPy, scikit-learn, XGBoost</p>
+      </aside>
+      <div class="body">
+        <h3>Quantitative trading system</h3>
+        <p>A backtester for trading signals on individual stocks, using daily prices from Yahoo Finance. The main signal combines seven indicators, including RSI, MACD, Bollinger Bands, and z-score, to judge whether a stock is overbought or oversold, then goes long or short.</p>
+        <p>Each trade risks 2% of available cash and is capped at 10% of it, with a stop loss and a profit target. The backtester reports return, Sharpe ratio, drawdown, and win rate. I also trained an XGBoost and random forest model on 125 features to predict five-day price moves, and its signals run through the same backtester.</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <aside class="note">
+        <p>JavaScript, Node.js, Express, MongoDB</p>
+        <p>Team of three</p>
+      </aside>
+      <div class="body">
+        <h3>Recipe sharing platform</h3>
+        <p>I owned comments and ratings end to end: the Mongoose schema, session-authenticated REST endpoints where only the author can delete, and the thread view on the frontend. I also moved comment storage from a flat JSON file to MongoDB.</p>
+      </div>
+      <figure><a class="thumb" href="assets/recipes.png"><img src="assets/recipes.png" alt="Recipe page with a comment thread and ratings" onerror="this.closest('figure').remove()"></a></figure>
+    </article>
+
+    <article class="entry">
+      <aside class="note">
+        <p>Java, JDBC, Oracle SQL</p>
+        <p>Team of two</p>
+      </aside>
+      <div class="body">
+        <h3>EV charging network database</h3>
+        <p>A database course project modeling a company that runs EV charging stations in Arizona. It covers drivers and their plans, vehicles, stations, chargers, reservations, charging sessions, charges, and maintenance tickets.</p>
+        <p>I drew the E-R diagram, wrote the Oracle schema of 10 tables, and wrote the Java code that creates and deletes reservations and starts and ends charging sessions. It rejects overlapping reservations, mismatched connectors, and bookings over a plan's weekly hours.</p>
+      </div>
+      <figure><a class="thumb" href="assets/ev-er.png"><img src="assets/ev-er.png" alt="E-R diagram of the EV charging network database" onerror="this.closest('figure').remove()"></a></figure>
+    </article>
+
+    <article class="entry">
+      <aside class="note">
+        <p>Rust</p>
+      </aside>
+      <div class="body">
+        <h3>Lisp interpreter</h3>
+        <p>A Scheme-style interpreter with lambdas, conditionals, recursion, and lexical scope: a closure looks names up in the environment where it was defined. A recursive-descent parser turns S-expressions into a Rust enum, and a tree-walking evaluator matches on it. Parsing and evaluation return a Result, so a bad expression prints an error and the prompt keeps running.</p>
+      </div>
+      <figure><a class="thumb" href="assets/lisp.png"><img src="assets/lisp.png" alt="Terminal session evaluating Lisp expressions" onerror="this.closest('figure').remove()"></a></figure>
+    </article>
+  </section>
+
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+
+    <article class="entry">
+      <aside class="note"><p>2025 to 2026</p><p>Tucson</p></aside>
+      <div class="body">
+        <h3>Geek Squad, consultation agent</h3>
+        <p>Diagnosed hardware, OS, and network failures for home and small-business clients.</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <aside class="note"><p>Summer 2024</p><p>Tucson</p></aside>
+      <div class="body">
+        <h3>AI Core, AI engineer intern</h3>
+        <p>I led a four-person team building a retrieval-augmented Discord chatbot in Python with LangChain, OpenAI, and a Chroma vector store. It answers questions about AI Core's projects and members. I built its knowledge base with a Selenium scraper for the AI Core website and an export of the team's Discord channel history, split into chunks and embedded for retrieval. I ran standups, assigned tasks, and did code reviews.</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <aside class="note"><p>2024</p><p>Washington, DC</p></aside>
+      <div class="body">
+        <h3>Leadership Initiatives, assistant director</h3>
+        <p>Designed and taught hands-on cybersecurity labs for more than 100 high school interns.</p>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, Java, JavaScript, C, Rust, SQL, Bash, Haskell, MIPS assembly, HTML and CSS</dd>
+      <dt>Libraries</dt><dd>React, Node.js, Express, FastAPI, LangChain, MongoDB, Mongoose, JDBC</dd>
+      <dt>Tooling</dt><dd>Git, Docker, Linux, GCC, GDB, Valgrind, Make, pytest, JUnit</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="page footer">
+  <a href="mailto:nicholasmontes.cs@gmail.com">nicholasmontes.cs@gmail.com</a>
+  <a href="contact.html">Contact me</a>
+</footer>
+
+<script src="lightbox.js"></script>
+</body>
+</html>

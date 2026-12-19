@@ -1,0 +1,194 @@
+@font-face {
+  font-family: "Newsreader";
+  src: url("assets/fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("assets/fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 200 800; font-style: italic; font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --ink: #1b2530;
+  --muted: #66707a;
+  --rule: #dde1e5;
+  --link: #2c6a4e;
+  --paper: #ffffff;
+  --note: 11rem;
+  --gap: 2.5rem;
+  --thumb: 15rem;
+  --backdrop: rgba(15, 20, 25, 0.88);
+  --on-backdrop: #e6e9ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e6e9ec; --muted: #98a1aa; --rule: #2e353c; --link: #7cc3a0; --paper: #161b20; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Newsreader", Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  font-variant-numeric: oldstyle-nums;
+}
+
+/* the whole page hangs off one grid: a narrow note column, a text column,
+   and a thumbnail column for entries that have an image */
+.page {
+  max-width: calc(var(--note) + var(--gap) + 36rem + var(--gap) + var(--thumb));
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.hero, section {
+  padding-left: calc(var(--note) + var(--gap));
+}
+/* header isn't inside main, so it needs the page gutter added back */
+.hero { padding-left: calc(var(--note) + var(--gap) + 1.5rem); padding-right: 1.5rem; }
+
+.hero { padding-top: 7rem; padding-bottom: 4rem; }
+h1 {
+  font-size: clamp(2.6rem, 6vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.25rem;
+}
+.lede { font-size: 1.3rem; line-height: 1.5; margin: 0 0 1.75rem; max-width: 34rem; }
+.contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+
+section { border-top: 1px solid var(--rule); padding-top: 2.5rem; padding-bottom: 1.5rem; }
+h2 {
+  font-size: 1.05rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--muted);
+  margin: 0 0 2rem;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: var(--note) 1fr;
+  column-gap: var(--gap);
+  margin: 0 0 2.75rem calc(-1 * (var(--note) + var(--gap)));
+}
+.note {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: right;
+  padding-top: 0.45rem;
+  font-variant-numeric: lining-nums;
+}
+.note p { margin: 0 0 0.3rem; }
+.body > :last-child { margin-bottom: 0; }
+h3 { font-size: 1.35rem; font-weight: 600; line-height: 1.3; margin: 0 0 0.6rem; }
+.body p { margin: 0 0 0.9rem; max-width: 36rem; }
+
+.entry:has(figure) { grid-template-columns: var(--note) minmax(0, 1fr) var(--thumb); }
+figure { margin: 0.4rem 0 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.thumb { display: block; cursor: pointer; }
+
+/* full-size image over the page, opens and closes instantly */
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: none;
+}
+.lightbox[open] { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.lightbox::backdrop { background: var(--backdrop); }
+.lightbox img { display: block; min-height: 0; max-width: 100%; margin: auto; object-fit: contain; }
+.lightbox button {
+  align-self: flex-end;
+  padding: 0.35rem 0.9rem;
+  font: inherit;
+  color: var(--on-backdrop);
+  background: none;
+  border: 1px solid var(--on-backdrop);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.lightbox button:focus-visible { outline: 2px solid var(--on-backdrop); outline-offset: 2px; }
+
+.skills {
+  display: grid;
+  grid-template-columns: var(--note) 1fr;
+  column-gap: var(--gap);
+  row-gap: 0.6rem;
+  margin: 0 0 2rem calc(-1 * (var(--note) + var(--gap)));
+}
+.skills dt { text-align: right; color: var(--muted); font-size: 0.875rem; padding-top: 0.3rem; }
+.skills dd { margin: 0; }
+
+a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.form { max-width: 36rem; }
+.form label { display: block; margin: 0 0 0.3rem; }
+.form input, .form textarea {
+  display: block;
+  width: 100%;
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: 3px;
+}
+.form input[hidden] { display: none; }
+.form textarea { resize: vertical; }
+.form .h-captcha { margin: 0 0 1.25rem; }
+.form button {
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.form button:hover { background: var(--link); border-color: var(--link); }
+.form button:disabled { opacity: 0.6; cursor: default; }
+.form :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* narrower screens: the image goes full width below the text */
+@media (max-width: 899.98px) {
+  .entry:has(figure) { grid-template-columns: var(--note) minmax(0, 1fr); }
+  figure { grid-column: 2; margin-top: 1.1rem; }
+}
+
+/* phones: notes move above each entry as a small line */
+@media (max-width: 760px) {
+  body { font-size: 1.0625rem; }
+  section { padding-left: 0; }
+  .hero { padding-left: 1.5rem; }
+  .hero { padding-top: 3.5rem; padding-bottom: 2.5rem; }
+  .entry, .skills { display: block; margin-left: 0; }
+  .note { text-align: left; padding-top: 0; margin-bottom: 0.35rem; display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  .note p { margin: 0; }
+  .footer { flex-direction: column; }
+  .skills dt { text-align: left; padding-top: 0; }
+  .skills dd { margin-bottom: 0.9rem; }
+}
